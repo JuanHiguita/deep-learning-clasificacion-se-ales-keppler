@@ -2,6 +2,15 @@
 
 **Proyecto del curso de Deep Learning** · Clasificación calibrada de señales de tránsito de Kepler
 
+> **Esta guía cubre la iteración 1 (histórico).** Para el resultado principal (iteración 2) sigue la **Ruta 0**:
+>
+> | Si quieres… | Abre |
+> |---|---|
+> | Entender y defender el proyecto | [`docs/Planeta_o_impostor_guia_iteracion_2.pdf`](Planeta_o_impostor_guia_iteracion_2.pdf) |
+> | Ver las cifras con sus fuentes | [`docs/RESULTADOS_ITERACION_2.md`](RESULTADOS_ITERACION_2.md) |
+> | Recorrer el proceso con el código | `iteracion_2/notebooks/` (01 a 05, ya ejecutados; basta con numpy, pandas y matplotlib) |
+> | Reproducirla en GPU | [`iteracion_2/LEEME.md`](../iteracion_2/LEEME.md): seis `.bat` reanudables |
+
 Esta guía es para ti, sentado frente al PC. No hace falta leerla entera: elige tu ruta.
 
 | Si quieres… | Ve a | Tiempo |
@@ -13,7 +22,7 @@ Esta guía es para ti, sentado frente al PC. No hace falta leerla entera: elige 
 | Saber leer una figura | [4. Cómo leer los resultados](#4-cómo-leer-los-resultados) | 5 min |
 | Encontrar un archivo o una cifra | [5. Dónde está cada cosa](#5-dónde-está-cada-cosa) | — |
 
-> **Aviso.** Todo se desarrolló y se ejecutó en Linux (Python 3.10, Keras 3.12). En tu Windows (Python 3.13, Keras 3.15) todavía no se ha corrido nada salvo la descarga de datos. Si algo falla, mira la [sección 7](#7-si-algo-falla).
+> **Aviso.** La iteración 1 se desarrolló en Linux (Python 3.10, Keras 3.12). La iteración 2 se ejecutó completa en tu PC con Windows (Python 3.13, Keras 3.15, GPU). Si algo falla, mira la [sección 7](#7-si-algo-falla).
 
 ---
 
@@ -224,7 +233,7 @@ Con 8 configuraciones por modelo, ajustar hiperparámetros **no mejoró ninguno*
 - **Pero el sistema no mejora:** en la copia experimental con la rama 1 nueva, la fusión queda en 0,985 (diferencia −0,000 [−0,007 a +0,006]). Lo que la rama 1 ganó ya lo aportaban las otras.
 
 ### 6.6 Qué es el "resultado principal"
-El del **protocolo fijo**: `resultados/dl/fusion`, `calibracion`, `incertidumbre` y `tablas`. La búsqueda, el estudio de diseño y `experimental_v2` son análisis complementarios y no lo reemplazan.
+**Desde el 22-nov-2026, la iteración 2** (`docs/RESULTADOS_ITERACION_2.md`): fusión de tres ramas 0,9940 [0,9924; 0,9955] frente a 0,9892 del tabular con centroide, sobre 4.471 señales. Dentro de la iteración 1, el resultado de referencia era el del **protocolo fijo** (`resultados/dl/fusion`, `calibracion`, `incertidumbre` y `tablas`); la búsqueda, el estudio de diseño y `experimental_v2` son análisis complementarios.
 
 ---
 
@@ -242,7 +251,7 @@ El del **protocolo fijo**: `resultados/dl/fusion`, `calibracion`, `incertidumbre
 | Quiero repetir un experimento de verdad | Borra su carpeta en `resultados\dl\` y vuelve a lanzarlo |
 | Descarga de NASA con error 403 | Reintenta más tarde; el script es reanudable |
 
-**GPU:** el proyecto corre en CPU. JAX en Windows nativo no usa la tarjeta gráfica (haría falta WSL2), y con modelos de 1.000 a 58.000 parámetros la ganancia sería dudosa.
+**GPU:** la iteración 1 corre en CPU, porque JAX en Windows nativo no usa la tarjeta gráfica. La iteración 2 usa la GPU con Keras sobre PyTorch (`iteracion_2/1_preparar_gpu_y_descargar.bat` crea el entorno `.venv_gpu`).
 
 ---
 
@@ -272,8 +281,8 @@ print(respuesta.entropia)          # 0 = el sistema está seguro
 
 ---
 
-## 9. Qué falta
+## 9. Estado
 
-- Correr `scripts\verificar.bat` en tu PC.
-- La rúbrica oficial, y con ella el informe y la presentación.
-- Reemplazar `00_ESTADO_Y_DECISIONES.md` en el proyecto de Claude con lo decidido.
+- Iteración 2 terminada y publicada; es el resultado principal.
+- Guía explicativa en PDF y cuadernos por fase entregados.
+- La iteración 1 queda como histórico; sus cifras no se mezclan con las de la iteración 2.

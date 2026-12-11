@@ -6,6 +6,8 @@ Guía para agentes de código (Opus, Sonnet u otro) que trabajen en este reposit
 
 Proyecto del curso de Deep Learning de Juan Sebastian Higuita Riascos (Especialización en IA, Universidad Nacional de Colombia). Entrega: **6 de diciembre de 2026**. Clasifica señales de tránsito de Kepler (planeta, falso positivo, sin señal) con una red de cuatro ramas, y estudia tres preguntas: qué arquitectura lee mejor la señal, cuánto aporta la fusión y si las probabilidades salen calibradas.
 
+**Estado (22-nov-2026): el resultado principal es la iteración 2** (`iteracion_2/`, `docs/RESULTADOS_ITERACION_2.md`): 4.547 señales, ramas 1, 2 y 4 sin rama de imagen, entrenamiento en GPU con **Keras 3 sobre PyTorch** (excepción aprobada por Juan, constitución §X, solo para `iteracion_2/`). La iteración 1 (245 señales, JAX en CPU, con imagen v0) se conserva como histórico: no borrar sus resultados ni mezclar sus cifras con las de la iteración 2.
+
 Es una parte de un proyecto de tesis más grande. La entrega de este curso es **independiente** de la del curso de Visión por Computador: la rama de imagen que se usa aquí es el codificador v0 de la demo, congelado. Los dos proyectos se unen después de las entregas.
 
 ## Qué leer antes de tocar nada
@@ -53,7 +55,7 @@ En Windows (PowerShell): `$env:KERAS_BACKEND="jax"`. La secuencia completa de sc
 - Borrar ejemplos "raros" sin una regla escrita antes en la spec.
 - Reportar la CNN de imagen como resultado propio, o comparar contra resultados de Visión.
 - Escribir conclusiones sobre zona habitable. Decir "P(habitable)".
-- Usar PyTorch. Subir datos grandes a git. Poner rutas absolutas.
+- Usar PyTorch fuera de `iteracion_2/` (allí es Keras sobre PyTorch, nunca modelos escritos en PyTorch). Subir datos grandes a git. Poner rutas absolutas.
 - Usar curvas sintéticas fuera de `tests/`.
 
 ## Errores típicos de este dominio
