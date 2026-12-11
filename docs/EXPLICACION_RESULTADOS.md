@@ -4,6 +4,8 @@
 
 *Clasificación calibrada de señales de tránsito de Kepler con una red multirrama y un codificador por tránsito con atención* (título provisional)
 
+> **Iteración 1 (histórico).** Este documento describe la primera iteración (245 señales, CPU, con la imagen v0 de la demo). El **resultado principal del curso es la iteración 2** (4.547 señales, GPU): ver [`docs/RESULTADOS_ITERACION_2.md`](RESULTADOS_ITERACION_2.md) y la guía [`docs/Planeta_o_impostor_guia_iteracion_2.pdf`](Planeta_o_impostor_guia_iteracion_2.pdf). Las cifras de las dos iteraciones no se restan: las muestras son distintas. En la iteración 2 ningún agregador de la rama 2 domina, así que la atención ya no se presenta como el aporte central.
+
 > Todas las cifras de este documento salen de `resultados/dl/tablas/` y se regeneran con los comandos de la sección 8. Los intervalos entre corchetes son del 95 %, calculados remuestreando estrellas (*bootstrap*). "No se distingue" significa que el intervalo de la diferencia incluye el 0.
 
 ---

@@ -2,6 +2,9 @@
 
 Única memoria entre sesiones. **Actualizar antes de cerrar cada sesión.**
 
+> **Resultado principal: iteración 2** (decisión del 22-nov-2026). La iteración 1 (PT0–PT13, 245 señales) queda como
+> histórico del proceso. Resultados de la iteración 2: [`docs/RESULTADOS_ITERACION_2.md`](../RESULTADOS_ITERACION_2.md).
+
 ## Estado por paquete de trabajo
 
 | PT | Spec | Estado | Hito | Fecha límite |
@@ -17,7 +20,8 @@
 | PT9 Búsqueda y exploración | `specs/009-busqueda-hiperparametros` | **Hecho** (análisis de sensibilidad; no cambia el resultado principal) | — | — |
 | PT10 Estudio de diseño, E2b, E4, E5 | `specs/010-estudio-de-diseno` | **Hecho** (la rama 1 tiene variantes mejores, confirmadas; decisión pendiente) | — | — |
 | PT11 Sistema, e2e y auditoría | `specs/011-sistema-e2e-auditoria` | **Hecho** (auditoría T7.7 incluida) | — | — |
-| PT8 Informe | `specs/008-informe` | Pendiente | D7, `curso-dl-v1` | sáb 5-dic |
+| PT14 Iteración 2 | `specs/014-iteracion-2-datos-ampliados-gpu` | **Hecho: resultado principal** (fusión 0,9940 frente a tabular con centroide 0,9892) | — | — |
+| PT8 Informe | `specs/008-informe` | Guía explicativa en PDF y cinco cuadernos por fase de la iteración 2 (`docs/`, `iteracion_2/notebooks/`) | D7, `curso-dl-v1` | sáb 5-dic |
 
 ## Decisiones abiertas (responde Juan)
 
@@ -36,6 +40,10 @@
 |---|---|---|---|
 | 2026-11-19 | Repositorio propio del curso, separado del de la tesis (DD-12) | Lo pidió Juan | La base común se copia entre repositorios y se comprueba por SHA-256 |
 | 2026-11-20 | Particiones con reparto propio por SHA-256 en lugar de `StratifiedGroupKFold` | En la máquina de pruebas, otra versión de scikit-learn dio un reparto distinto y desbalanceado | Particiones idénticas en cualquier máquina; balance de ±1 KOI por clase |
+| 2026-11-20 | Iteración 2 con Keras sobre PyTorch y GPU (spec 014, D-1) | JAX no usa GPU en Windows nativo; lo decidió Juan | Excepción a "sin PyTorch" solo para `iteracion_2/`; la iteración 1 sigue en JAX |
+| 2026-11-21 | Rama 2: profundidad de la búsqueda limitada a +1 bloque | Costo medido con datos aleatorios antes de entrenar esa rama (`prueba_de_humo.json`) | Espacio de búsqueda algo menor en la rama 2 |
+| 2026-11-21 | Análisis de sensibilidad de la selección por AUC (exploratorio) | Al ver la rama 4 se notó que la NLL penaliza el suavizado de etiquetas | El criterio principal (NLL) no cambia; el otro se reporta aparte |
+| 2026-11-22 | Tolerancia de reproducción de la evaluación de prerregistradas: 1e-4 → 1e-3 | La comprobación previa se detuvo por 1,06e-4 de ruido de GPU, sin tocar las prerregistradas | Enmienda anotada en `prerregistro_declaracion.md` antes de evaluar |
 | 2026-11-19 | Entregas independientes: sin I2; la rama de imagen de la entrega es el codificador v0 de la demo (DD-13) | Lo decidió Juan; Visión no ha empezado | La spec 005 usa v0; la unión con Visión queda para la tesis |
 
 ## Sesiones
@@ -130,6 +138,17 @@
 - **Conclusión:** mejorar la rama 1 no mejora el sistema. El resultado principal se mantiene. `git status` confirma que no cambió ningún resultado principal.
 - **Sin probar en Windows:** los `.bat` nuevos.
 - **Siguiente paso exacto:** `scripts\\verificar.bat` en el PC; spec 008 cuando llegue la rúbrica.
+
+### 2026-11-20 a 2026-11-24 · Fable 5.2 y Opus 5.5 · PT14: iteración 2 (resultado principal)
+- **Decisiones de Juan (20-nov):** más datos y GPU sin borrar la iteración 1; Keras sobre PyTorch; periodo 1–30 d; sin rama de imagen, sin cerrar la puerta a sumarla. **22-nov:** la iteración 2 es el resultado principal y la 1 queda como histórico.
+- **Datos:** 4.547 señales (2.060 planetas, 2.487 FP) de 4.007 estrellas; 61.714 curvas de luz sin fallos; 8.942 ejemplos construidos (vistas 96,7 %, tránsitos 97,3 %); 76 prerregistradas apartadas.
+- **Protocolo fijo en GPU (semilla 0):** m4 0,9795; m1 0,9513; m2 promedio 0,9356; atención 0,9377; GRU 0,9403.
+- **Búsqueda (12 configuraciones por red, selección anidada por NLL):** mejora distinguible en m4 (+0,0034), promedio (+0,0080) y atención (+0,0044); no en m1 ni GRU. Por AUC (exploratorio): solo m1 gana AUC, la fusión queda peor (0,9927).
+- **Fusión (4.471 señales, IC 95 % por estrella):** tres ramas 0,9940 [0,9924; 0,9955]; tabular con centroide 0,9892; diferencia +0,0048 [+0,0025; +0,0073]. Solo curvas − tabular sin centroide +0,0510 [+0,0438; +0,0588]. Aporte de las curvas +0,0112; apilado +0,0005 (no distinguible). ECE 0,012.
+- **Prerregistradas (una sola vez):** A = 0,80 [0,75; 0,84]; control 0,46 [0,36; 0,56].
+- **Entregables:** cinco cuadernos por fase, `docs/RESULTADOS_ITERACION_2.md`, guía en PDF, repositorio en GitHub.
+- **Corrección:** la iteración 1 usó 245 señales, no 262 como se escribió en algunos borradores.
+- **Incidencias:** dos apagados del PC durante la búsqueda y la fusión; ambos pasos se reanudaron sin pérdida.
 
 <!-- Plantilla de entrada
 ### AAAA-MM-DD · <modelo> · PT<n>

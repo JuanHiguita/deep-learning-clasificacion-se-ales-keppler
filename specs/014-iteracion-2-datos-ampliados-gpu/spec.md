@@ -1,6 +1,6 @@
 # Spec 014 · Iteración 2: más datos, GPU, redes más profundas y búsqueda amplia
 
-**Estado:** en ejecución (fase de datos) · **Origen:** decisión del equipo (20-nov-2026).
+**Estado:** **terminada; es el resultado principal del curso** (decisión de Juan, 22-nov-2026) · **Origen:** decisión del equipo (20-nov-2026). Resultados: [`docs/RESULTADOS_ITERACION_2.md`](../../docs/RESULTADOS_ITERACION_2.md).
 
 **Autores del proyecto del curso:** Thomas Monnier Granda, Esteban Felipe Genes Noya, Juan Sebastian Higuita Riascos, Alexandra Arias Mazo y Eliel Segura Perez.
 
@@ -39,7 +39,7 @@ Sin columnas prohibidas como entrada; particiones por estrella; validación inte
 | 1 | `01_datos_y_preprocesamiento` | Selección, descarga, extractor, control de calidad |
 | 2 | `02_arquitecturas` | Las tres ramas y la fusión, con sus variantes más profundas |
 | 3 | `03_busqueda_de_hiperparametros` | Espacio declarado, búsqueda en GPU, selección por validación |
-| 4 | `04_entrenamiento_final_y_fusion` | Mejores modelos, fusión, calibración; modelos en `iteracion_2/modelos_finales/` |
+| 4 | `04_modelos_finales_y_fusion` | Mejores modelos, fusión y apilado; modelos en `iteracion_2/modelos_finales/` |
 | 5 | `05_analisis_de_resultados` | Comparación con el tabular (diferencias pareadas), con la iteración 1 y prerregistrados |
 
 Cada notebook prepara su entorno en la primera celda y usa solo rutas dentro del repositorio.
@@ -53,3 +53,10 @@ La iteración 2 "mejora" si la fusión de las ramas 1, 2 y 4 supera de forma dis
 - Reproducibilidad en GPU: PyTorch con CUDA no es determinista bit a bit; se guardan los pesos.
 - 26 GB de descarga: reanudable por estrella.
 - Con miles de señales el tabular también mejora; puede que la conclusión no cambie.
+
+## Resultado (22-nov-2026)
+
+- **Criterio declarado:** se cumple. Fusión − tabular sin centroide = +0,0743 [+0,0668; +0,0822]. Aviso: era fácil de cumplir, porque la rama 4 incluye el centroide.
+- **Comparaciones informativas:** fusión − tabular con centroide = +0,0048 [+0,0025; +0,0073] (distinguible); solo curvas − tabular sin centroide = +0,0510 [+0,0438; +0,0588].
+- **Lección para próximos criterios:** comparar siempre contra un modelo que vea la misma información.
+- Detalle completo, límites y fuentes: `docs/RESULTADOS_ITERACION_2.md`.

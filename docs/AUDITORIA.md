@@ -2,6 +2,8 @@
 
 **Fecha:** 20 de noviembre de 2026 · **Alcance:** repositorio `Proyecto_Final` hasta las specs 009–011 · **Tarea del plan:** T7.7
 
+> **Iteración 1 (histórico).** Este documento describe la primera iteración (245 señales, CPU, con la imagen v0 de la demo). El **resultado principal del curso es la iteración 2** (4.547 señales, GPU): ver [`docs/RESULTADOS_ITERACION_2.md`](RESULTADOS_ITERACION_2.md) y la guía [`docs/Planeta_o_impostor_guia_iteracion_2.pdf`](Planeta_o_impostor_guia_iteracion_2.pdf). En la iteración 2 los controles equivalentes están en el propio flujo: selección sin columnas prohibidas (`iteracion_2/datos/manifiesto_base.json`), prueba de humo previa (`iteracion_2/evidencias/prueba_de_humo.json`), huellas SHA-256 de cada codificador exportado (`iteracion_2/modelos_finales/<rama>/v1/manifiesto.json`), ensayo general con comprobación de reproducción antes de las prerregistradas y declaración escrita antes de evaluarlas (`iteracion_2/evidencias/prerregistro_declaracion.md`).
+
 Tiene dos partes: comprobaciones automáticas (`python -I src/fusion/auditoria.py --raiz .`, que se pueden repetir en cualquier momento) y una revisión manual de lo que exige criterio.
 
 ## 1. Comprobaciones automáticas: 22 de 22 correctas

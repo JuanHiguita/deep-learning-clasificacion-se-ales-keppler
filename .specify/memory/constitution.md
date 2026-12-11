@@ -20,7 +20,7 @@ No entra a entrenamiento, validación, prueba ni análisis exploratorio de resul
 
 ## V. Toda cifra se regenera
 
-Cada número de un informe sale de `resultados/dl/tablas/` y se produce con un comando documentado. Lo que viene de la literatura lleva su cita. No se inventan cifras, datos ni referencias; lo que no se puede verificar se marca como pendiente.
+Cada número de un informe sale de `resultados/dl/tablas/` (iteración 1) o de `iteracion_2/evidencias/resultados/` (iteración 2) y se produce con un comando documentado. Lo que viene de la literatura lleva su cita. No se inventan cifras, datos ni referencias; lo que no se puede verificar se marca como pendiente.
 
 ## VI. Honestidad del reporte
 
@@ -40,7 +40,7 @@ No se rellena NaN con 0 sin una columna que avise que el dato falta.
 
 ## X. Ingeniería
 
-Spec Kit para cada funcionalidad (spec → plan → tareas → implementación). Keras 3 con JAX en CPU; sin PyTorch. Scripts con `argparse`, rutas por argumento, ninguna ruta absoluta. Revisión de seguridad según `docs/ARQUITECTURA.md` §9. Pruebas antes de dar una tarea por terminada.
+Spec Kit para cada funcionalidad (spec → plan → tareas → implementación). Keras 3 con JAX en CPU; sin PyTorch. **Excepción aprobada por Juan (20-nov-2026, spec 014, D-1):** la iteración 2 (`iteracion_2/`) usa Keras 3 sobre PyTorch con GPU, porque JAX no usa GPU en Windows nativo; el código de los modelos es el mismo. Scripts con `argparse`, rutas por argumento, ninguna ruta absoluta. Revisión de seguridad según `docs/ARQUITECTURA.md` §9. Pruebas antes de dar una tarea por terminada.
 
 ## XI. Desviaciones
 

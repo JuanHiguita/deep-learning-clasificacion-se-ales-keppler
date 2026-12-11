@@ -1,6 +1,8 @@
 # Arquitectura del repositorio
 
-Proyecto del curso de Deep Learning: *Clasificación calibrada de señales de tránsito de Kepler con una red multirrama y un codificador por tránsito con atención* (título provisional).
+Proyecto del curso de Deep Learning: *Planeta o impostor: clasificación calibrada de señales de tránsito de Kepler con una red multirrama*.
+
+> El código (`src/`) es el mismo para las dos iteraciones. La **iteración 2** (resultado principal) vive en `iteracion_2/` y se describe en la sección 10; las secciones 2 y 5 describen la iteración 1, que se conserva como histórico.
 
 Este documento dice **dónde va cada cosa y qué puede depender de qué**. El qué y el cuándo están en `docs/planeacion/04_plan_ejecucion_deep_learning.md`; el detalle de cada funcionalidad, en `specs/`.
 
@@ -162,33 +164,23 @@ Reglas de formato:
 
 ## 5. Línea de comandos (orden de ejecución completo)
 
-```bash
-pip install -e . && pip install -r requirements.txt
-export KERAS_BACKEND=jax            # PowerShell: $env:KERAS_BACKEND="jax"
+### 5.1 Iteración 1 (histórico, CPU con JAX)
 
-# Capa 1 · datos
-python -I src/comun/descargar_koi.py --salida data/koi_dr25.csv --manifiesto compartido/manifiesto_base.json
-python -I src/comun/construir_ejemplos.py --seleccion data/seleccion_demo.csv --koi data/koi_dr25.csv --salida compartido/ejemplos.csv
-python -I src/temporal/descargar_llc.py --ejemplos compartido/ejemplos.csv --destino data/llc
-python -I src/temporal/construir_dataset_temporal.py --llc data/llc --ejemplos compartido/ejemplos.csv --koi data/koi_dr25.csv --salida data/dataset_temporal.npz
-python -I src/comun/verificar_contrato.py --raiz .
+La secuencia exacta está en tres `.bat`, reanudables (lo ya entrenado no se repite):
 
-# Capa 2–3 · líneas base y ramas
-python -I src/comun/lineas_base_tabulares.py --ejemplos compartido/ejemplos.csv --koi data/koi_dr25.csv --salida resultados/dl/lineas_base_tabulares
-python -I src/temporal/exp_ramas.py --dataset data/dataset_temporal.npz --ejemplos compartido/ejemplos.csv --salida resultados/dl --modelos modelos
-python -I src/temporal/exp_sesgos.py --dataset data/dataset_temporal.npz --ejemplos compartido/ejemplos.csv --resultados resultados/dl
+| Paso | Archivo | Scripts que llama, en orden |
+|---|---|---|
+| 1 | `scripts/descargar_recursos.bat` | `comun/descargar_koi.py` (DR25 y acumulada) → `comun/construir_ejemplos.py` → `comun/verificar_contrato.py` → `comun/lineas_base_tabulares.py` → `temporal/descargar_mast.py --que tpf` y `--que llc` → `temporal/construir_dataset_temporal.py` → `verificar_contrato.py` |
+| 2 | `scripts/reproducir_todo.bat` | `pytest` → `temporal/exp_ramas.py` (cordura, exportar, ramas 2) → `temporal/analisis_ramas.py` → `demo/demo_dataset.py` → `fusion/dataset_demo.py` → `fusion/codificador_imagen_v0.py` → `fusion/fusionar.py` → `fusion/calibracion.py` → `fusion/incertidumbre.py` → `fusion/consolidar_resultados.py` → `verificar_contrato.py` → `scripts/construir_notebook.py` |
+| 3 | `scripts/experimentos_extra.bat` | Búsqueda de hiperparámetros, estudio de diseño, sistema conjunto y copia experimental (specs 009–013) |
 
-# Capa 4 · sistema
-python -I src/fusion/codificador_imagen_v0.py --dataset data/dataset_demo.npz --ejemplos compartido/ejemplos.csv --salida modelos/imagen/v0
-python -I src/fusion/fusion.py --modelos modelos --version-imagen v0 --ejemplos compartido/ejemplos.csv --salida resultados/dl/fusion
-python -I src/fusion/calibracion.py --predicciones resultados/dl/fusion --koi data/koi_dr25.csv --salida resultados/dl/calibracion
-python -I src/fusion/incertidumbre.py --modelos modelos --predicciones resultados/dl/fusion --salida resultados/dl/incertidumbre
-python -I src/fusion/consolidar_resultados.py --resultados resultados/dl --salida resultados/dl/tablas
+Comprobación: `scripts/verificar.bat` (pruebas, contrato, prueba de extremo a extremo y auditoría).
 
-pytest -q
-```
+### 5.2 Iteración 2 (resultado principal, GPU con PyTorch)
 
-Todos los scripts usan `argparse`, aceptan `--protocolo config/protocolo.json` (valor por defecto) y escriben `manifiesto.json` junto a su salida.
+Ver la sección 10 y [`iteracion_2/LEEME.md`](../iteracion_2/LEEME.md).
+
+Todos los scripts usan `argparse`, reciben las rutas por argumento y escriben `manifiesto.json` junto a su salida.
 
 ## 6. Arquitectura del modelo
 
@@ -239,3 +231,35 @@ Hacia Visión solo viaja, si Visión quiere usarla, la base común.
 - `np.load(..., allow_pickle=False)`. `keras.saving.load_model(..., safe_mode=True)`. Los `.keras` solo vienen de este repositorio o del de Visión.
 - Sin `shell=True`, sin `eval`/`exec`, sin credenciales. `python -I` al procesar archivos descargados.
 - Dependencias fijadas en `requirements.lock.txt`.
+
+## 10. Iteración 2
+
+Más datos, entrenamiento en GPU y búsqueda amplia (spec 014). Reutiliza los mismos módulos de `src/` con otros argumentos y añade pocos scripts nuevos.
+
+```
+iteracion_2/
+├── LEEME.md                  mapa de la carpeta y cómo reproducir
+├── 1_… a 6_….bat             pasos reanudables (entorno y descarga, dataset, protocolo fijo, búsqueda, fusión, prerregistradas)
+├── config/protocolo.json     protocolo de la iteración 1 con lote 128
+├── datos/                    seleccion.csv, ejemplos.csv, manifiestos, dataset en dos partes + unir_dataset.py
+├── evidencias/
+│   ├── resultados/           m*/ (protocolo fijo), busqueda/, fusion/, fusion_exploratoria_auc/, lineas_base_tabulares/, prerregistrados/
+│   ├── figuras/              figuras de los cuadernos y de la guía en PDF
+│   ├── registros/            salida y estado de cada paso
+│   └── prerregistro_declaracion.md
+├── modelos_finales/<rama>/v1/  codificadores elegidos por NLL, vectores y manifiesto con SHA-256
+├── modelos_exploratorios_auc/  los mismos, elegidos por AUC (exploratorio)
+└── notebooks/                01–05 por fase + apoyo.py
+```
+
+| Script nuevo | Qué hace |
+|---|---|
+| `iteracion_2/prueba_de_humo.py`, `iteracion_2/comprobar_gpu.py` | Prueba de costo con datos aleatorios y comprobación de la GPU |
+| `src/comun/seleccion_ampliada.py` | Selección de DR25 por disposición y periodo, sin columnas prohibidas |
+| `src/temporal/busqueda_it2.py` | Búsqueda de 12 configuraciones con selección anidada |
+| `src/comun/sensibilidad_seleccion.py` | Análisis de sensibilidad NLL frente a AUC (exploratorio) |
+| `src/fusion/iteracion_2.py` | Elección y exportación de codificadores, fusiones, apilado y comparación pareada con los tabulares |
+| `src/fusion/it2_prerregistrados.py` | Ensayo general y evaluación única de las prerregistradas |
+| `scripts/construir_notebooks_it2.py`, `scripts/figuras_informe_it2.py` | Cuadernos y figuras de la iteración 2 |
+
+**Motor:** Keras 3 sobre PyTorch con CUDA (excepción aprobada, constitución §X). Las capas propias usan `keras.ops`, así que el mismo código corre en JAX y en PyTorch. Los tránsitos de la rama 2 se aplanan dentro del lote para aprovechar la GPU.
